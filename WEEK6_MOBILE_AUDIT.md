@@ -45,7 +45,7 @@ The site loads Google Fonts externally, so font loading depends on network avail
 
 ## Link and button inventory
 
-### index.html — 15 anchor links
+### index.html — 16 anchor links
 
 1. #home — brand/home link
 2. #about — About navigation
@@ -63,8 +63,6 @@ The site loads Google Fonts externally, so font loading depends on network avail
 14. https://github.com/ikram032/ikram-portfolio — Portfolio source repository
 15. #home — footer brand
 16. #home — Back to top
-
-**Correction:** The index page contains 16 anchors (not 15); all are listed above.
 
 ### cv.html — 5 anchor links
 
