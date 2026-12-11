@@ -15,3 +15,127 @@
 .form-status.is-error{color:#ff9b9b}
 .form-honeypot{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
 .contact-note{margin-top:18px;color:var(--muted);font-size:12px}
+
+
+/* Week 6 quality pass — preserve the Identity Kit */
+:root {
+  --bg: #F8FAFC;
+  --panel: #FFFFFF;
+  --text: #0F172A;
+  --muted: #475569;
+  --line: #E2E8F0;
+  --accent: #2563EB;
+  --accent2: #1D4ED8;
+  color-scheme: light;
+  font-family: "Inter", sans-serif;
+}
+body { background: var(--bg); color: var(--text); }
+h1, h2, h3 { font-family: "Inter", sans-serif; }
+.brand { font-family: "Inter", sans-serif; letter-spacing: -1.5px; }
+.eyebrow, .section-kicker, .project-type, .timeline-date,
+.floating-note, .hero-bottom, .skill-card > span, .project-number,
+.status-label, .form-field label {
+  font-family: "JetBrains Mono", monospace;
+}
+.brand span, .hero h1 span, .hero-monogram span,
+.section-content h2 span, .contact-main h2 span { color: var(--accent); }
+nav { color: var(--muted); }
+nav a:hover, .social-links a:hover, .site-footer a:hover { color: var(--accent); }
+.nav-cta { border-color: var(--line); }
+.nav-cta span, .eyebrow, .section-kicker, .project-type, .timeline-date,
+.skill-card > span, .project-number, .project-arrow, .text-link,
+.timeline-place, .status-label, .cv-back { color: var(--accent); }
+.primary { background: var(--accent); color: #FFFFFF; }
+.primary:hover { background: var(--accent2); }
+.secondary { border-color: var(--line); color: var(--text); }
+.secondary:hover { border-color: var(--accent); }
+.hero-text, .about-grid p:not(.large-copy), .skill-card p,
+.timeline-item p, .project-card p, .projects-heading > p,
+.contact-main > p, .contact-intro, .contact-note { color: var(--muted); }
+.hero-monogram { text-shadow: 0 20px 70px rgba(15, 23, 42, .10); }
+.orbit { border-color: #CBD5E1; }
+.orbit-two { border-color: #BFDBFE; }
+.floating-note { background: #FFFFFF; border-color: var(--line); color: var(--accent); }
+.hero-bottom { color: var(--muted); }
+.large-copy { color: #334155; }
+.skill-card { background: var(--panel); border-color: var(--line); }
+.skill-card h3, .timeline-item h3, .project-card h3 { color: var(--text); }
+.timeline { border-left-color: var(--line); }
+.timeline-item:before { background: var(--accent); }
+.text-link { border-bottom-color: #93C5FD; }
+.status-label { border-color: #BFDBFE; }
+.form-field label { color: var(--text); }
+.form-field input, .form-field textarea {
+  background: #FFFFFF;
+  color: var(--text);
+  border-color: #CBD5E1;
+  font-family: "Inter", sans-serif;
+}
+.form-field input::placeholder, .form-field textarea::placeholder { color: #64748B; }
+.form-field input:focus, .form-field textarea:focus { border-color: var(--accent); }
+.form-status.is-success { color: #166534; }
+.form-status.is-error { color: #B91C1C; }
+.form-honeypot { position: absolute !important; }
+.site-footer { color: var(--muted); }
+.site-footer .brand { color: var(--text); }
+img, video, svg { max-width: 100%; }
+img { height: auto; }
+a, button, input, textarea { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid #93C5FD;
+  outline-offset: 3px;
+}
+.button, .nav-cta, .social-links a, .site-footer a, .text-link {
+  min-height: 44px;
+}
+.button { justify-content: center; }
+.contact-submit { min-height: 48px; }
+html { scroll-padding-top: 24px; }
+@media (max-width: 760px) {
+  .site-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    height: auto;
+    padding: 12px 0 8px;
+    row-gap: 8px;
+  }
+  .brand { grid-column: 1; grid-row: 1; }
+  .nav-cta { grid-column: 2; grid-row: 1; }
+  .site-header nav {
+    display: flex;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    gap: 20px;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 2px 0 8px;
+    scrollbar-width: thin;
+  }
+  .site-header nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .hero { padding-top: 58px; }
+  .hero-text { font-size: 16px; line-height: 1.75; }
+  .social-links { flex-wrap: wrap; row-gap: 4px; }
+}
+@media (max-width: 430px) {
+  .site-header, .section-wrap { width: calc(100% - 32px); }
+  .social-links { column-gap: 16px; }
+  .hero-bottom { font-size: 8px; gap: 12px; }
+  .hero-bottom span { max-width: 48%; }
+  .floating-note { max-width: 75%; white-space: normal; line-height: 1.5; }
+  .note-top { right: 0; }
+  .note-bottom { left: 0; }
+  .project-card { min-width: 0; }
+  .project-card > div:nth-child(2) { min-width: 0; }
+  .timeline-item > div { min-width: 0; }
+  .site-footer { row-gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
