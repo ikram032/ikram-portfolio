@@ -89,7 +89,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   min-height: 44px;
 }
 .button { justify-content: center; }
-.social-links a { display: inline-flex; align-items: center; }
+.social-links a, .nav-cta, .site-footer a { display: inline-flex; align-items: center; }
 .contact-submit { min-height: 48px; }
 html { scroll-padding-top: 24px; }
 @media (max-width: 760px) {
