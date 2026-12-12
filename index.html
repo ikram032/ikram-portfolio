@@ -120,34 +120,42 @@
     </section>
   </main>
   <script>
-    // Theme toggle: remember the visitor's choice and otherwise use their system preference.
-    const themeToggle = document.getElementById("theme-toggle");
-    const themeIcon = themeToggle.querySelector(".theme-icon");
-    const themeLabel = themeToggle.querySelector(".theme-label");
-    const themeColor = document.querySelector('meta[name="theme-color"]');
+    // Theme switch — initialize safely, then respond to every click.
+    (() => {
+      const button = document.getElementById("theme-toggle");
+      if (!button) return;
 
-    function applyTheme(theme) {
-      document.documentElement.dataset.theme = theme;
-      const isDark = theme === "dark";
-      themeIcon.textContent = isDark ? "☀" : "☾";
-      themeLabel.textContent = isDark ? "Light" : "Dark";
-      themeToggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
-      themeToggle.setAttribute("aria-pressed", String(isDark));
-      themeColor.setAttribute("content", isDark ? "#0B1220" : "#F8FAFC");
-    }
+      const icon = button.querySelector(".theme-icon");
+      const label = button.querySelector(".theme-label");
+      const colorMeta = document.querySelector('meta[name="theme-color"]');
+      const storageKey = "ikram-portfolio-theme";
 
-    let savedTheme = null;
-    try { savedTheme = localStorage.getItem("ikram-portfolio-theme"); } catch (error) {}
-    const initialTheme = savedTheme === "dark" || savedTheme === "light"
-      ? savedTheme
-      : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    applyTheme(initialTheme);
+      function setTheme(theme, save = false) {
+        const dark = theme === "dark";
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        if (icon) icon.textContent = dark ? "☀" : "☾";
+        if (label) label.textContent = dark ? "Light" : "Dark";
+        button.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+        button.setAttribute("aria-pressed", String(dark));
+        if (colorMeta) colorMeta.setAttribute("content", dark ? "#0B1220" : "#F8FAFC");
+        if (save) {
+          try { window.localStorage.setItem(storageKey, dark ? "dark" : "light"); } catch (_) {}
+        }
+      }
 
-    themeToggle.addEventListener("click", () => {
-      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      applyTheme(nextTheme);
-      try { localStorage.setItem("ikram-portfolio-theme", nextTheme); } catch (error) {}
-    });
+      let initial = "light";
+      try {
+        const saved = window.localStorage.getItem(storageKey);
+        if (saved === "dark" || saved === "light") initial = saved;
+        else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) initial = "dark";
+      } catch (_) {}
+      setTheme(initial);
+
+      button.addEventListener("click", function () {
+        const current = document.documentElement.getAttribute("data-theme");
+        setTheme(current === "dark" ? "light" : "dark", true);
+      });
+    })();
 
     const contactForm = document.getElementById("contact-form");
     const formStatus = document.getElementById("form-status");
