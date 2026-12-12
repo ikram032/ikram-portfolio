@@ -1,3 +1,146 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CV | Md. Ikram Hossain</title><link rel="stylesheet" href="style.css"><style>.cv-wrap{max-width:850px;margin:65px auto;padding:0 28px}.cv-top{display:flex;justify-content:space-between;gap:20px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:25px}.cv-top h1{font-size:42px;margin:0 0 8px}.cv-top p,.cv-section p,.cv-section li{color:var(--muted);font-size:14px;line-height:1.8}.cv-section{padding:25px 0;border-bottom:1px solid var(--line)}.cv-section h2{font-size:20px;letter-spacing:0;color:var(--accent);margin-bottom:12px}.cv-actions{margin:25px 0}.cv-actions button{border:0;cursor:pointer}.cv-back{color:var(--accent)}@media print{body{background:white;color:#172033}.cv-wrap{margin:0 auto}.cv-top,.cv-section{border-color:#ccd2dc}.cv-top p,.cv-section p,.cv-section li{color:#344054}.cv-section h2{color:#126448}.cv-actions,.cv-back{display:none}}</style></head>
-<body><main class="cv-wrap"><a class="cv-back" href="index.html">← Back to portfolio</a><div class="cv-actions"><button class="button primary" onclick="window.print()">Print / Save as PDF ↗</button></div><header class="cv-top"><div><h1>Md. Ikram Hossain</h1><p>Computer Science & Engineering Student · Bangladesh</p></div><div><p>Chandpur, Bangladesh<br><a href="mailto:mdikramhossain56@gmail.com">mdikramhossain56@gmail.com</a><br><a href="tel:+8801581467123">+880 1581467123</a></p></div></header><section class="cv-section"><h2>Profile</h2><p>Computer Science and Engineering student at Presidency University with an interest in technology, programming, AI and machine learning. Previous experience in graphic design and a foundation in computer hardware, software, networking, and office productivity tools. Interested in gaining practical experience and continuing to develop technical skills.</p></section><section class="cv-section"><h2>Education</h2><p><strong>Undergraduate studies — Computer Science & Engineering</strong><br>Presidency University · Current</p><p><strong>Higher Secondary Certificate (HSC)</strong><br>Juranpur Adarsha College · 2019–2022</p></section><section class="cv-section"><h2>Experience</h2><p><strong>Graphic Designer</strong><br>Md. Ikram Hossain · Chandpur, Bangladesh<br>March 2019 – January 2022</p></section><section class="cv-section"><h2>Skills</h2><ul><li>Basic programming</li><li>Basic computer hardware, software, and networking</li><li>MS Word, PowerPoint, and Excel</li><li>Graphic design</li><li>Interest in AI and machine learning</li></ul></section><section class="cv-section"><h2>Languages</h2><p>Bengali (native) · English (CV lists English; proficiency level not specified)</p></section><section class="cv-section"><h2>Links</h2><p><a href="https://github.com/ikram032">GitHub: github.com/ikram032</a><br><a href="https://www.linkedin.com/in/ikram-hossain-9486772bb/">LinkedIn profile</a></p></section></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8FAFC">
+  <meta name="description" content="CV of Md. Ikram Hossain — aspiring Machine Learning / AI Engineer.">
+  <title>CV | Md. Ikram Hossain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cv-wrap{max-width:900px;margin:48px auto 80px;padding:0 28px}
+    .cv-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}
+    .cv-nav a{color:var(--accent)}
+    .cv-paper{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(24px,5vw,58px);box-shadow:0 16px 50px rgba(15,23,42,.06)}
+    .cv-header{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;padding-bottom:26px;border-bottom:1px solid var(--line)}
+    .cv-eyebrow,.cv-date,.cv-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+    .cv-header h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:8px 0}
+    .cv-role{font-size:16px;color:var(--muted);margin:0}
+    .cv-contact{text-align:right;font-size:13px;line-height:1.9;color:var(--muted);overflow-wrap:anywhere}
+    .cv-contact a,.cv-section a{color:var(--accent)}
+    .cv-section{padding:23px 0;border-bottom:1px solid var(--line)}
+    .cv-section:last-child{border-bottom:0;padding-bottom:0}
+    .cv-section h2{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--accent);margin:0 0 13px;text-transform:uppercase}
+    .cv-section p,.cv-section li{font-size:14px;line-height:1.75;color:var(--muted)}
+    .cv-section p{margin:6px 0}
+    .cv-section ul{margin:8px 0 0;padding-left:20px}
+    .cv-entry{margin:0 0 17px}
+    .cv-entry:last-child{margin-bottom:0}
+    .cv-entry-head{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+    .cv-entry h3{font-size:15px;margin:0;color:var(--text)}
+    .cv-entry .cv-date{white-space:nowrap}
+    .cv-subtitle{font-size:13px!important;margin:3px 0!important;color:var(--text)!important}
+    .cv-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .cv-tags span{border:1px solid var(--line);border-radius:30px;padding:6px 10px;font-size:12px;color:var(--muted)}
+    .cv-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .cv-actions .button{cursor:pointer}
+    @media(max-width:640px){.cv-wrap{margin:25px auto 50px;padding:0 16px}.cv-header{display:block}.cv-contact{text-align:left;margin-top:16px}.cv-entry-head{display:block}.cv-entry .cv-date{display:block;margin-top:4px}}
+    @media print{body{background:#fff!important;color:#0f172a!important}.cv-wrap{max-width:none;margin:0;padding:0}.cv-nav,.cv-actions{display:none!important}.cv-paper{border:0;border-radius:0;box-shadow:none;padding:0}.cv-section{break-inside:avoid}.cv-section p,.cv-section li,.cv-contact{color:#334155!important}.cv-section h2,.cv-eyebrow,.cv-date,.cv-label{color:#2563eb!important}a{color:inherit!important;text-decoration:none}}
+  </style>
+</head>
+<body>
+  <main class="cv-wrap">
+    <div class="cv-nav">
+      <a href="index.html">← Back to portfolio</a>
+      <div class="cv-actions">
+        <button class="button primary" type="button" onclick="window.print()">Print / Save as PDF ↗</button>
+      </div>
+    </div>
+    <article class="cv-paper">
+      <header class="cv-header">
+        <div>
+          <p class="cv-eyebrow">Curriculum Vitae</p>
+          <h1>Md. Ikram Hossain</h1>
+          <p class="cv-role">Aspiring Machine Learning / AI Engineer</p>
+        </div>
+        <div class="cv-contact">
+          Bangladesh<br>
+          <a href="tel:+8801581467123">+880 1581 467123</a><br>
+          <a href="mailto:mdikramhossain56@gmail.com">mdikramhossain56@gmail.com</a><br>
+          <a href="https://www.linkedin.com/in/ikram-hossain-9486772bb/" target="_blank" rel="noopener">LinkedIn</a> ·
+          <a href="https://github.com/ikram032" target="_blank" rel="noopener">GitHub</a><br>
+          <a href="https://ikramhossain.netlify.app/" target="_blank" rel="noopener">Portfolio</a>
+        </div>
+      </header>
+
+      <section class="cv-section">
+        <h2>Professional Summary</h2>
+        <p>Computer Science and Engineering undergraduate with hands-on machine learning internship experience and a focus on data analysis, applied ML, and AI-powered applications. Completed an ML engineering internship at FlyRank and holds Anthropic Claude Academy certifications. Brings a creative design background and a practical, build-first approach to learning.</p>
+      </section>
+
+      <section class="cv-section">
+        <h2>Experience</h2>
+        <div class="cv-entry">
+          <div class="cv-entry-head"><h3>Machine Learning Engineering Intern — FlyRank AI Internship</h3><span class="cv-date">Jul 2026 – Aug 2026</span></div>
+          <ul>
+            <li>Wrangled messy search and analytics data, handling joins, gaps, and nested fields.</li>
+            <li>Applied semantic methods (embeddings, clustering, or classification) to a focused problem.</li>
+            <li>Produced evidence-backed insights from model and data analysis.</li>
+          </ul>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-head"><h3>Graphic Designer (Independent)</h3><span class="cv-date">2019 – 2022</span></div>
+          <p class="cv-subtitle">Chandpur, Bangladesh</p>
+          <ul><li>Created graphic design and visual communication work as a freelancer.</li></ul>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2>Projects</h2>
+        <div class="cv-entry">
+          <h3>Content Refresh Priority Scoring</h3>
+          <p class="cv-subtitle">ML Capstone, FlyRank</p>
+          <ul>
+            <li>Built a scoring approach to prioritize website content for updates, using content staleness and search volume signals.</li>
+            <li>Performed data preprocessing and feature engineering; developed baseline and ML models and evaluated performance and feature importance.</li>
+            <li>Generated actionable content-refresh recommendations.</li>
+          </ul>
+        </div>
+        <div class="cv-entry">
+          <h3>CSE Source-Grounded Study Notes</h3>
+          <p class="cv-subtitle">AI Workflow</p>
+          <ul><li>Designed an AI-assisted workflow that converts CSE lecture materials into beginner-friendly Bangla study notes, grounding output in the original documents for accuracy.</li></ul>
+        </div>
+        <div class="cv-entry">
+          <h3>Personal Portfolio Website</h3>
+          <p class="cv-subtitle">HTML / CSS</p>
+          <ul><li>Developed and deployed a responsive portfolio site presenting skills, projects, and background.</li></ul>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2>Education</h2>
+        <div class="cv-entry">
+          <div class="cv-entry-head"><h3>BSc in Computer Science and Engineering</h3><span class="cv-date">Jan 2023 – Dec 2026</span></div>
+          <p class="cv-subtitle">Presidency University, Bangladesh</p>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-head"><h3>Higher Secondary Certificate (Life Science)</h3><span class="cv-date">2019 – 2022</span></div>
+          <p class="cv-subtitle">Juranpur Adarsha College</p>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2>Certifications</h2>
+        <ul>
+          <li>Claude Academy: Building with the Claude API — Anthropic, Dec 2026</li>
+          <li>Claude Academy: Claude with Amazon Bedrock — Anthropic, Dec 2026</li>
+          <li>Claude Academy: Model Context Protocol — Anthropic, Dec 2026</li>
+        </ul>
+      </section>
+
+      <section class="cv-section">
+        <h2>Skills</h2>
+        <p><strong>AI / ML:</strong> Machine learning, data preprocessing, feature engineering, embeddings, model evaluation, prompt-based AI workflows.</p>
+        <p><strong>Programming:</strong> Object-oriented programming, problem solving, HTML/CSS.</p>
+        <p><strong>Tools:</strong> MS Word, PowerPoint, Excel, Adobe Photoshop, graphic design.</p>
+        <p><strong>Fundamentals:</strong> Computer hardware, software, networking.</p>
+        <p><strong>Languages:</strong> Bengali (native), English.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
