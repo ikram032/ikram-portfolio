@@ -17,7 +17,10 @@
     <nav aria-label="Main navigation">
       <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a>
     </nav>
-    <a class="nav-cta" href="#contact">Contact me <span>↘</span></a>
+    <div class="header-actions">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
+      <a class="nav-cta" href="#contact">Contact me <span>↘</span></a>
+    </div>
   </header>
 
   <main>
@@ -117,6 +120,35 @@
     </section>
   </main>
   <script>
+    // Theme toggle: remember the visitor's choice and otherwise use their system preference.
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = themeToggle.querySelector(".theme-icon");
+    const themeLabel = themeToggle.querySelector(".theme-label");
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      const isDark = theme === "dark";
+      themeIcon.textContent = isDark ? "☀" : "☾";
+      themeLabel.textContent = isDark ? "Light" : "Dark";
+      themeToggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeColor.setAttribute("content", isDark ? "#0B1220" : "#F8FAFC");
+    }
+
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem("ikram-portfolio-theme"); } catch (error) {}
+    const initialTheme = savedTheme === "dark" || savedTheme === "light"
+      ? savedTheme
+      : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    applyTheme(initialTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(nextTheme);
+      try { localStorage.setItem("ikram-portfolio-theme", nextTheme); } catch (error) {}
+    });
+
     const contactForm = document.getElementById("contact-form");
     const formStatus = document.getElementById("form-status");
     const submitButton = document.getElementById("contact-submit");
