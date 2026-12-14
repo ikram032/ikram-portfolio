@@ -95,3 +95,14 @@ Please review the fix-now items and the remaining manual-test checklist. Record 
 
 **Code/config hardening:** completed for the findings listed above.  
 **Full hardening sign-off:** pending manual browser/device tests, fresh PageSpeed reports, test-message delivery confirmation, evidence screenshots, and mentor/peer review.
+
+## Deployment verification update — 14 December 2026
+
+The production deployment check found that the latest source commit did not become live. Netlify created a production deploy record for the source update, but its state is **skipped** with the reason: **account credit usage exceeded**. The previously published production deploy remains the 11 December deployment. Therefore, the source changes are committed but are **not yet confirmed live**.
+
+- Updated deployed-source repository: https://github.com/ikram032/ikramhossain
+- Deployed-source commit: 82d6153708ed0c0f8885d2f36aff911ef201cadb
+- Netlify skipped deploy: https://app.netlify.com/sites/d4b3a288-4464-4c8e-a7c4-85f369ad240f/deploys/6b1fb80c322790a2e036885c
+- Current published deploy: https://app.netlify.com/sites/d4b3a288-4464-4c8e-a7c4-85f369ad240f/deploys/6b1c4cc540502e1bd58901ce
+
+**Required next action:** after Netlify build/deploy credits are available, trigger a production deploy and verify the new title/meta tags and form behavior on the live URL. Until then, classify the SEO and form changes as fixed in source, not fixed on the live website.
